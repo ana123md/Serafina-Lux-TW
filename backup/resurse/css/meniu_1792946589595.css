@@ -1,0 +1,34 @@
+/* =========================================
+   Bonus 3 - Generare delay-uri animate SASS
+========================================= */
+@keyframes menu-anim {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+    background-color: var(--culoare-text);
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.6;
+    background-color: var(--culoare-text-secundar);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    background-color: var(--culoare-auriu);
+  }
+}
+.navbar-toggler .hamburger-container .line-1 {
+  animation: menu-anim 0.6s forwards;
+  animation-delay: 0.2s;
+}
+
+.navbar-toggler .hamburger-container .line-2 {
+  animation: menu-anim 0.6s forwards;
+  animation-delay: 0.4s;
+}
+
+.navbar-toggler .hamburger-container .line-3 {
+  animation: menu-anim 0.6s forwards;
+  animation-delay: 0.6s;
+}

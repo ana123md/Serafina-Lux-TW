@@ -1,0 +1,290 @@
+/* =========================================
+
+   MENIU PRINCIPAL - DESKTOP (nav.css)
+
+========================================= */
+
+#meniu-principal {
+
+    list-style: none;
+
+    display: flex;         /* Așează cele 6 butoane pe orizontală */
+
+    justify-content: center; /* Le centrează */
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin: 0;
+
+    padding: 15px 0;
+
+}
+
+
+
+#meniu-principal li {
+
+    position: relative; /* Esențial ca dropdown-ul să se alinieze corect dedesubt */
+
+}
+
+
+
+#meniu-principal a {
+
+    text-decoration: none;
+
+    color:rgba(41, 21, 21, 0.949);
+
+    font-weight: bold;
+
+    font-size: 1.1rem;
+
+    padding: 10px 5px;
+
+    display: block;
+
+    transition: color 0.3s;
+
+}
+
+
+
+#meniu-principal a:hover {
+
+    color: #d4af37; /* Auriu */
+
+}
+
+
+
+/* =========================================
+
+   DROPDOWN (Subcategoriile)
+
+========================================= */
+
+#meniu-principal ul {
+
+    position: absolute;
+
+    top: 100%;
+
+    left: 50%;
+
+    transform: translateX(-50%); /* Le centrează fix sub butonul principal */
+
+    background-color: #ffffff;
+
+    border: 1px solid #eeeeee;
+
+    border-top: 3px solid #d4af37;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    list-style: none;
+
+    padding: 10px 0;
+
+    min-width: 180px;
+
+    display: none; /* Ascuns implicit */
+
+    z-index: 100;
+
+}
+
+
+
+#meniu-principal ul a {
+
+    font-weight: normal;
+
+    font-size: 0.95rem;
+
+    padding: 10px 20px;
+
+    text-align: center;
+
+    color: black;
+
+}
+
+
+
+#meniu-principal ul a:hover {
+
+    background-color: #f9f9f9;
+
+}
+
+
+
+/* Afișare la trecerea cu mouse-ul */
+
+#meniu-principal li:hover > ul {
+
+    display: block;
+
+}
+
+
+
+/* =========================================
+
+   HAMBURGER (Bonus 1 - Ascuns pe PC)
+
+========================================= */
+
+.navbar-toggler {
+
+    display: none;
+
+    cursor: pointer;
+
+}
+
+
+
+.hamburger-container {
+
+    width: 35px;
+
+    height: 22px;
+
+    position: relative;
+
+}
+
+
+
+/* Cerința Bonus 1: Cele 3 bare au background, width, height și sunt pozitionate absolut */
+
+.hamburger-container .line {
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 3px;
+
+    background-color: #d4af37;
+
+    border-radius: 2px;
+
+}
+
+
+
+.hamburger-container .line-1 { top: 0; }
+
+.hamburger-container .line-2 { top: 9px; }
+
+.hamburger-container .line-3 { top: 18px; }
+
+
+
+/* =========================================
+
+   DROPDOWN (Subcategoriile)
+
+========================================= */
+
+/* 1. Ne asigurăm că butonul părinte e un punct de reper */
+
+#meniu-principal li {
+
+    position: relative;
+
+}
+
+
+
+/* 2. Cum arată cutia care "cade" */
+
+#meniu-principal ul {
+
+    position: absolute;
+
+    top: 100%; /* Să apară fix sub butonul principal */
+
+    left: 50%;
+
+    transform: translateX(-50%); /* Îl centrează perfect */
+
+   
+
+    background-color: #ffffff;
+
+    border: 1px solid #eeeeee;
+
+    border-top: 3px solid #d4af37; /* O dungă aurie elegantă sus */
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Umbră fină */
+
+   
+
+    list-style: none;
+
+    padding: 10px 0;
+
+    min-width: 200px;
+
+    z-index: 100;
+
+   
+
+    /* 3. ASCUNDERE ȘI EFECT DE APARIȚIE (Fade-in) */
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: all 0.5s ease;
+
+}
+
+
+
+/* 4. Cum arată link-urile din interiorul dropdown-ului */
+
+#meniu-principal ul a {
+
+    font-weight: normal;
+
+    font-size: 0.95rem;
+
+    padding: 10px 20px;
+
+    text-align: center;
+
+    display: block; /* Să ocupe tot rândul */
+
+}
+
+
+
+#meniu-principal ul a:hover {
+
+    background-color: #fdfdfd;
+
+    color: #d4af37; /* Textul se face auriu la trecerea cu mouse-ul */
+
+}
+
+
+
+/* 5. MAGIA: Când treci cu mouse-ul pe butonul principal, apare dropdown-ul */
+
+#meniu-principal li:hover > ul {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
