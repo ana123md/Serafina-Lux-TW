@@ -1,0 +1,26 @@
+/* =========================================
+       STILIZARE MENIU PRINCIPAL - TABLETĂ
+    ========================================= */
+    #meniu-principal {
+        gap: 15px; /* Reducem distanța dintre butoanele principale pe tabletă */
+        padding: 10px 0;
+        flex-wrap: wrap; /* Permite elementelor să treacă frumos pe rând nou dacă e nevoie */
+        justify-content: center;
+    }
+
+    #meniu-principal a {
+        font-size: 0.95rem; /* Font adaptat pentru ecranul de tabletă */
+        padding: 8px 10px;
+    }
+
+    /* Subcategoriile (Dropdown) pe tabletă */
+    #meniu-principal ul {
+        min-width: 160px;
+        padding: 5px 0;
+    }
+
+    #meniu-principal ul a {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+        text-align: center;
+    }

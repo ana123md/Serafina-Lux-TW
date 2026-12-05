@@ -1,0 +1,39 @@
+<head>
+  <title><%= typeof titlu !== 'undefined' ? titlu : "Serafina Lux" %></title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="bijuterii, bijuterii personalizate, bijuterii din argint">
+  <meta name="author" content="Ana"> 
+  <meta name="description" content="Descopera bijuterii elegante din aur si argint, perfecte pentru cadouri si ocazii speciale.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/resurse/imagini/ico/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/resurse/imagini/ico/favicon.svg">
+  <link rel="shortcut icon" href="/resurse/imagini/ico/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/resurse/imagini/ico/apple-touch-icon.png">
+  <link rel="manifest" href="/resurse/imagini/ico/site.webmanifest">
+
+  <!-- Font Awesome pentru iconuri -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- STILUL PRINCIPAL (Generat automat din SCSS / Bootstrap + Stilizările tale) -->
+  <!-- ATENȚIE: Fișierul rezultat din custom.scss / stil.css trebuie să fie primul pentru a asigura suprascrierile -->
+  <link rel="stylesheet" href="/resurse/css/custom.css">
+  <link rel="stylesheet" href="/resurse/css/stil.css">
+  
+
+<script>
+        const temaCurenta = localStorage.getItem('tema-site') || 'light';
+        document.documentElement.setAttribute('data-theme', temaCurenta);
+    </script>
+   
+    <script src="/resurse/js/dark_theme.js"></script>
+
+  <!-- Meniuri adaptive pe ecrane -->
+  <link rel="stylesheet" href="/resurse/scss/nav.css">
+  <link rel="stylesheet" href="/resurse/scss/nav900.css" media="screen and (max-width: 900px)">
+  <link rel="stylesheet" href="/resurse/scss/nav600.css" media="screen and (max-width: 600px)">
+</head>

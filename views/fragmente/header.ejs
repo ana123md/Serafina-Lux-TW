@@ -1,0 +1,65 @@
+<header class="c1" id="titlu" >
+   <h1>Serafina <span>Lux</span></h1>
+  
+<nav>
+  <!-- Checkbox ascuns pentru funcționarea pe mobil -->
+  <input type="checkbox" id="meniu-check" style="display: none;">
+  
+  <!-- Containerul pentru Hamburger (Bonus 1) -->
+  <label for="meniu-check" class="navbar-toggler">
+    <div class="hamburger-container">
+      <span class="line line-1"></span>
+      <span class="line line-2"></span>
+      <span class="line line-3"></span>
+    </div>
+  </label>
+
+  <!-- Cele 6 butoane principale -->
+  <ul id="meniu-principal">
+    <li><a href="/acasa">Acasa</a></li>
+    
+    <li><a href="/despre">Despre noi</a></li>
+    
+    <!-- Produse cu subcategorii -->
+    <li><a href="/produse">Produse ▾</a>
+      <ul>
+        <li><a href="#inele">Inele</a></li>
+        <li><a href="#cercei">Cercei</a></li>
+        <li><a href="#bratari">Bratari</a></li>
+        <li><a href="#coliere">Coliere</a></li>
+        <li><a href="#seturi">Seturi</a></li>
+      </ul>
+    </li>
+    
+    <!-- Blog cu subcategorii -->
+    <li><a href="/blog">Blog ▾</a>
+      <ul>
+        <li><a href="#tendinte">Tendinte 2025</a></li>
+        <li><a href="#sfaturi">Sfaturi ingrijire</a></li>
+        <li><a href="#atitudine">Atitudine si incredere</a></li>
+      </ul>
+    </li>
+    
+    <!-- Servicii cu subcategorii -->
+    <li><a href="/servicii">Servicii ▾</a>
+      <ul>
+        <li><a href="#personalizare">Personalizare</a></li>
+        <li><a href="#ambalare">Ambalare cadou</a></li>
+        <li><a href="#felicitare">Felicitare personalizata</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+<!-- În fișierul tău de layout global (ex: views/layout.ejs) -->
+<div class="d-flex align-items-center gap-2 my-2 my-lg-0">
+    <label for="selector-teme" class="form-label mb-0 text-muted small"><i class="bi bi-palette"></i> Temă:</label>
+    <select id="selector-teme" class="form-select form-select-sm w-auto">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="lux-gold">Lux Gold</option>
+    </select>
+</div>
+  
+</nav>
+</header>

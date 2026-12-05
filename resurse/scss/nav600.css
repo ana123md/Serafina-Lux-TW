@@ -1,0 +1,193 @@
+/* =========================================
+
+   MENIU HAMBURGER - MOBIL (nav600.css)
+
+========================================= */
+
+.navbar-toggler {
+
+    display: block;
+
+    margin: 10px auto 20px auto;
+
+    width: 35px; /* Să fie centrat pe mijlocul ecranului */
+
+}
+
+
+
+/* Ascundem meniul principal și îl facem vertical */
+
+#meniu-principal {
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background-color: #ffffff;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    border: 1px solid #eeeeee;
+
+}
+
+
+
+/* Pe mobil afișăm subcategoriile permanent, ca o listă normală */
+
+
+#meniu-principal li:hover > ul {
+
+    display: block;
+
+}
+
+
+#meniu-principal ul a {
+
+    font-size: 0.95rem;
+
+    padding: 5px 0;
+
+    color: #666;
+
+}
+
+
+
+/* Când se dă click pe hamburger (bifăm checkboxul ascuns), afișăm meniul */
+
+#meniu-check:checked ~ #meniu-principal {
+
+    display: flex;
+
+}
+
+
+
+/* =========================================
+
+   ANIMAȚII HAMBURGER (Bonus 2 și 3 compilat)
+
+========================================= */
+
+/* Bonus 2: Animație cu 3 cadre care schimbă transformare, culoare și opacitate */
+
+@keyframes menu-anim {
+
+    0% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+        background-color: #d4af37;
+
+    }
+
+    50% {
+
+        transform: scale(1.1) rotate(5deg);
+
+        opacity: 0.6;
+
+        background-color: #cccccc;
+
+    }
+
+    100% {
+
+        transform: scale(1) rotate(0deg);
+
+        opacity: 1;
+
+        background-color: #333333;
+
+    }
+
+}
+
+
+
+/* Bonus 3: Delay-uri aplicate treptat (0.2s, 0.4s, 0.6s) */
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-1 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.2s;
+
+}
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-2 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.4s;
+
+}
+
+#meniu-check:checked ~ .navbar-toggler .hamburger-container .line-3 {
+
+    animation: menu-anim 0.6s forwards;
+
+    animation-delay: 0.6s;
+
+}
+
+
+
+/* =========================================
+
+   DROPDOWN PE MOBIL (Se transformă în listă)
+
+========================================= */
+
+#meniu-principal ul {
+
+    position: static; /* Anulăm poziția absolută de pe PC */
+
+    opacity: 1;       /* Îl facem vizibil */
+
+    visibility: visible;
+
+    transform: none;
+
+   
+
+    box-shadow: none; /* Scoatem umbrele */
+
+    border: none;
+
+    border-left: 2px solid #d4af37; /* O linie laterală ca să arate a subcategorie */
+
+   
+
+    background-color: transparent;
+
+    padding-left: 0;
+
+    margin-top: 10px;
+
+    min-width: 100%;
+
+}
+
+
+
+#meniu-principal ul a {
+
+    padding: 8px 0;
+
+    font-size: 0.9rem;
+
+    color: #666666; /* Un gri mai deschis pentru a diferenția de butoanele principale */
+
+} 

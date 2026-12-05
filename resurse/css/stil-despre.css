@@ -1,0 +1,39 @@
+/* =========================================
+   EFECT CSS: Background fix cu schimbare animată (Parallax + Keyframes)
+   ========================================= */
+
+@keyframes schimba-background {
+    0% {
+        background-image: url('/resurse/imagini/background/bij1.jpg'); 
+    }
+    33% {
+        background-image: url('/resurse/imagini/background/bij2.jpeg'); 
+    }
+    66% {
+        background-image: url('/resurse/imagini/background/bij3.jpeg');
+    }
+    100% {
+        background-image: url('/resurse/imagini/background/bij1.jpg') 
+    }
+}
+
+.background-dinamic-fix {
+    /* 1. Background fix la scroll (efect de adâncime / parallax) */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* 2. Animația care schimbă imaginea la fiecare t secunde (aici t = 12 secunde total pentru ciclu) */
+    animation: schimba-background 12s infinite ease-in-out;
+    
+    /* Tranziție fină între imagini (dacă browserul suportă pe proprietatea de background) */
+    transition: background-image 1s ease-in-out;
+}
+
+h3 {
+    text-align: center;
+    font-style: italic;
+    padding-top: 40px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}

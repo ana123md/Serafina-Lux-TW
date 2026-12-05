@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <title><%= titlu %> - Serafina Lux</title>
+    <%- include('../fragmente/head') %>
+</head>
+<body>
+    <%- include('../fragmente/header') %>
+    
+    <main style="text-align:center; padding: 50px;">
+        <h1 style="color: #c0392b;"><%= titlu %></h1>
+        <p><b><%= text %></b></p>
+        <img src="<%= imagine %>" alt="Eroare" style="max-width: 400px; margin-top: 20px;">
+        <br><br>
+        <a href="/" style="color: #d4af37; font-weight:bold;">&larr; Înapoi Acasă</a>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

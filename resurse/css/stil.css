@@ -1,0 +1,438 @@
+/* =========================================
+   1. RESETARE CSS & UNITĂȚI RELATIVE
+========================================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   2. VARIABILE CSS (Layout & Teme)
+========================================= */
+/* Variabile Globale (nu se schimbă la schimbarea temei) */
+:root {
+    --spatiu-lateral: 4vw;
+    --spatiu-intre-zone: 2rem;
+    --spatiu-interior: 2rem;
+    --media-latime-max: 45rem;
+    --media-latime-min: 18.75rem;
+    --distanta-top-link: 6.25rem;
+    --tranzitie: 0.3s ease;
+}
+
+/* Tema 1: Light (Implicită) */
+:root, [data-theme="light"] {
+    --culoare-fundal: #fdfbf7;
+    --culoare-cutii: #ffffff;
+    --culoare-text: #2c2c2c;
+    --culoare-text-secundar: #6c757d;
+    --culoare-chenar: #e6dfd1;
+    --culoare-auriu: #c5a059;
+    --culoare-hover: #f7f4ed;
+}
+
+/* Tema 2: Dark */
+[data-theme="dark"] {
+    --culoare-fundal: #121418;
+    --culoare-cutii: #1a1d24;
+    --culoare-text: #e2e8f0;
+    --culoare-text-secundar: #94a3b8;
+    --culoare-chenar: #2d323e;
+    --culoare-auriu: #d4af37;
+    --culoare-hover: #222630;
+}
+
+/* Tema 3: Lux Gold */
+[data-theme="lux-gold"] {
+    --culoare-fundal: #0c0d10;
+    --culoare-cutii: #161518;
+    --culoare-text: #f3e5ab;
+    --culoare-text-secundar: #b8a97c;
+    --culoare-chenar: #3d3522;
+    --culoare-auriu: #dfb15b;
+    --culoare-hover: #1f1d22;
+}
+
+/* =========================================
+   3. STILURI DE BAZĂ
+========================================= */
+body {
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    font-family: 'Roboto', Helvetica, sans-serif;
+    line-height: 1.6;
+    padding: 2rem var(--spatiu-lateral) 3rem;
+}
+
+main {
+    flex: 1;
+    margin-bottom: 2.5rem;
+}
+
+a {
+    color: var(--culoare-auriu);
+    text-decoration: none;
+    transition: color var(--tranzitie);
+}
+
+/* =========================================
+   4. EFECTE CSS 
+========================================= */
+::selection {
+    background-color: var(--culoare-auriu);
+    color: #ffffff;
+}
+
+#despre-noi .elemente {
+    column-count: 3;
+    column-gap: 2rem;
+    column-rule: 1px dashed var(--culoare-auriu);
+}
+
+.container-derulare {
+    overflow: hidden;
+    width: 100%;
+    background: var(--culoare-cutii);
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--culoare-auriu);
+    border-bottom: 1px solid var(--culoare-auriu);
+    margin: 1.25rem 0;
+}
+
+.text-derulare {
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: bold;
+    color: var(--culoare-auriu);
+    animation: derulare-text 15s linear infinite;
+}
+
+@keyframes derulare-text {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* =========================================
+   5. IZOLARE VIZUALĂ
+========================================= */
+header, footer, section {
+    background-color: var(--culoare-cutii);
+    border: 1px solid var(--culoare-chenar);
+    border-radius: 0.25rem;
+    padding: var(--spatiu-interior);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+   6. GRID PRINCIPAL
+========================================= */
+#grid-pagina {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spatiu-intre-zone);
+    align-items: stretch;
+    grid-template-areas: 
+        "despre-noi despre-noi despre-noi"
+        "citate     nume-produse locatie"
+        "inele      cercei       bratari"
+        "coliere    stoc         seturi"
+        "harta      harta        harta"
+        "tabel      tabel        formula"
+        "evenimente evenimente   tendinte"
+        "playlist   playlist     pietre"
+        "sfaturi    sfaturi      servicii"
+        "sfaturi    sfaturi      video"
+        "cont       cont         contact";
+}
+
+/* Atribuire Grid Areas */
+#despre-noi        { grid-area: despre-noi; }
+#citate            { grid-area: citate; text-align: center; }
+#locatie           { grid-area: locatie; }
+#nume-produse      { grid-area: nume-produse; font-size: 1.875rem; text-align: center; }
+#inele             { grid-area: inele; }
+#cercei            { grid-area: cercei; }
+#bratari           { grid-area: bratari; }
+#coliere           { grid-area: coliere; }
+#seturi            { grid-area: seturi; }
+#stoc-produse      { grid-area: stoc; }
+#harta             { grid-area: harta; text-align: center; }
+#tabel             { grid-area: tabel; overflow-x: auto; }
+#formula           { grid-area: formula; }
+#evenimente        { grid-area: evenimente; }
+#tendinte-2025     { grid-area: tendinte; }
+#playlist          { grid-area: playlist; }
+#pietre            { grid-area: pietre; }
+#sfaturi-ingrijire { grid-area: sfaturi; }
+#servicii          { grid-area: servicii; }
+#video             { grid-area: video; }
+#cont              { grid-area: cont; }
+#contact           { grid-area: contact; }
+
+/* =========================================
+   7. COMPONENTE & UTILITARE
+========================================= */
+#link-top {
+    position: fixed;
+    top: var(--distanta-top-link);
+    left: 0;
+    background-color: var(--culoare-auriu);
+    color: #ffffff;
+    padding: 0.625rem 0.9375rem;
+    font-weight: bold;
+    border-radius: 0 0.3125rem 0.3125rem 0;
+    z-index: 9999;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color var(--tranzitie), padding-right var(--tranzitie);
+}
+
+#link-top:hover {
+    background-color: #000000;
+    padding-right: 1.5rem; /* Înlocuiește lățimea fixă pentru o animație mai fină */
+}
+
+.linkuri-video {
+    display: flex;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
+.linkuri-video a {
+    padding: 0.5rem 1rem;
+    background-color: var(--culoare-auriu);
+    color: #ffffff;
+    border-radius: 0.25rem;
+    font-weight: bold;
+}
+
+.linkuri-video a:hover {
+    background-color: var(--culoare-text);
+}
+
+/* =========================================
+   8. ELEMENTE MEDIA
+========================================= */
+iframe, embed, video, img {
+    width: 100%;
+    max-width: var(--media-latime-max);
+    min-width: var(--media-latime-min);
+    height: auto;
+    display: block;
+    margin: 1rem auto;
+    border: none;
+}
+
+iframe { aspect-ratio: 16 / 9; }
+
+#pietre img {
+    max-width: 12.5rem;
+    min-width: auto;
+    width: 50%;
+}
+
+#citate img {
+    width: 60%;
+    max-width: 250px; /* Aici decizi tu cât de mare vrei să fie maxim */
+    min-width: 100px;
+    height: auto;     /* Păstrează proporțiile ca să nu se deformeze */
+}
+
+#sfaturi-ingrijire embed {
+    height: 40rem;
+    max-height: 80vh;
+}
+
+/* =========================================
+   9. STILIZARE MathML
+========================================= */
+math {
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 1rem;
+    background: var(--culoare-cutii);
+    border-left: 0.25rem solid var(--culoare-auriu);
+}
+math mi { color: var(--culoare-text); font-weight: bold; }
+math mn { color: var(--culoare-auriu); font-style: italic; }
+
+/* =========================================
+   10. TABEL RESPONSIVE & BOOTSTRAP
+========================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    color: var(--culoare-text);
+}
+
+table th, table td {
+    padding: 0.5rem;
+    text-align: left;
+    border: 1px solid var(--culoare-chenar);
+}
+
+table#tab {
+    border-spacing: 0;
+}
+
+table#tab th {
+    background-color: var(--culoare-auriu);
+    color: #ffffff;
+}
+
+/* Specificitate crescută pentru a suprascrie Bootstrap fără !important */
+body table#tab tbody tr:hover, 
+body .table tbody tr:hover {
+    background-color: var(--culoare-hover);
+}
+
+/* Integrare Bootstrap pentru Tema curentă */
+body .card, 
+body .form-control, 
+body .form-select, 
+body .dropdown-menu {
+    background-color: var(--culoare-cutii);
+    color: var(--culoare-text);
+    border-color: var(--culoare-chenar);
+}
+
+.form-control::placeholder {
+    color: var(--culoare-text-secundar);
+    opacity: 0.8;
+}
+
+body .dropdown-item {
+    color: var(--culoare-text);
+}
+
+body .dropdown-item:hover {
+    background-color: var(--culoare-hover);
+    color: var(--culoare-auriu);
+}
+
+/* Tranziții globale pentru schimbarea temei */
+body, header, section, footer, .card, table, .form-control, .form-select, .btn, .navbar {
+    transition: background-color var(--tranzitie), color var(--tranzitie), border-color var(--tranzitie);
+}
+/* =========================================
+   11. MEDIA QUERIES (Responsiv Tablete & Telefoane)
+========================================= */
+
+/* Ecran mediu / Tabletă (max 992px) -> Grila devine 2 COLOANE */
+@media screen and (max-width: 992px) {
+    #grid-pagina {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: 
+            "despre-noi despre-noi"
+            "nume-produse nume-produse"
+            "citate       locatie"
+            "inele        cercei"
+            "bratari      coliere"
+            "stoc         seturi"
+            "harta        harta"
+            "tabel        tabel"
+            "formula      tendinte"
+            "evenimente   evenimente"
+            "playlist     pietre"
+            "sfaturi      sfaturi"
+            "servicii     video"
+            "cont         contact";
+    }
+
+    #despre-noi .elemente {
+        column-count: 2; /* Reducem coloanele de text la 2 pe tabletă */
+    }
+
+    /* Tabelul responsiv (Optimizat cu Flexbox) */
+    table#tab, table#tab tbody, table#tab tr {
+        display: block;
+        width: 100%;
+    }
+
+    table#tab thead { display: none; }
+
+    table#tab tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--culoare-chenar);
+    }
+
+    table#tab td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6em;
+        border: none;
+        border-bottom: 1px solid var(--culoare-chenar);
+    }
+
+    table#tab td::before {
+        content: attr(data-label);
+        flex-basis: 40%;
+        background: var(--culoare-auriu);
+        color: #ffffff;
+        font-weight: bold;
+        padding: 0.3em 0.6em;
+        border-radius: 3px;
+    }
+
+    table#tab tbody td:nth-child(1)::before { content: "Cod:"; }
+    table#tab tbody td:nth-child(2)::before { content: "Tip bijuterie:"; }
+    table#tab tbody td:nth-child(3)::before { content: "Aur:"; }
+    table#tab tbody td:nth-child(4)::before { content: "Argint:"; }
+    table#tab tbody td:nth-child(5)::before { content: "Perle:"; }
+    table#tab tbody td:nth-child(6)::before { content: "Pietre prețioase:"; }
+    table#tab tbody td:nth-child(7)::before { content: "Total:"; }
+
+    table#tab td:last-child {
+        border-bottom: 2px dashed var(--culoare-auriu);
+    }
+}
+
+/* Ecran mic / Telefon (max 600px) -> Grila devine 1 COLOANĂ */
+@media screen and (max-width: 600px) {
+    :root {
+        --spatiu-lateral: 1rem;
+        --spatiu-intre-zone: 1rem;
+        --spatiu-interior: 1rem;
+    }
+
+    #despre-noi .elemente {
+        column-count: 1; /* O singură coloană de text pe telefon */
+    }
+
+    #grid-pagina {
+        grid-template-columns: 1fr; /* 1 singură coloană */
+        grid-template-areas: 
+            "despre-noi"
+            "nume-produse"
+            "citate"
+            "locatie"
+            "inele"
+            "cercei"
+            "bratari"
+            "coliere"
+            "stoc"
+            "seturi"
+            "harta"
+            "tabel"
+            "formula"
+            "tendinte"
+            "evenimente"
+            "playlist"
+            "pietre"
+            "sfaturi"
+            "servicii"
+            "video"
+            "cont"
+            "contact";
+    }
+}

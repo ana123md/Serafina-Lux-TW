@@ -1,0 +1,46 @@
+/* ==========================================
+   CUSTOMIZARE BOOTSTRAP (Etapa 5 & 6)
+   ========================================== */
+
+// 1. Suprascrierea variabilelor Bootstrap înainte de import
+$primary: #c5a059;       // Schema ta cromatică (auriu)
+$body-bg: #fdfbf7;       // Background personalizat
+$body-color: #2c2c2c;    // Culoarea fontului principal
+$font-family-base: 'Roboto', sans-serif; // Familia de font implicită
+$border-radius: 12px;    // Raza borderelor
+
+// Raza și grosimea borderului pentru butoane (Cerința Etapa 6)
+$btn-border-radius: 0.5rem;
+$btn-border-width: 2px;
+
+// Variabile pentru range slider (Cerința Etapa 6 - f)
+$form-range-track-bg: #e5c158;          
+$form-range-thumb-bg: #c5a059;          
+$form-range-thumb-width: 1.5rem;        // Cu 50% mai mare față de font-size-ul html
+$form-range-thumb-height: 1.5rem;
+$form-range-thumb-border-radius: 50%;
+
+// Dimensiuni pentru ecrane medii și mari
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// Heading-uri customizate ca dimensiune a literelor
+$h1-font-size: 2.5rem;
+$h2-font-size: 2rem;
+
+// 2. Importul Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+/* ==========================================
+   CORECTARE / PROTECȚIE BOOTSTRAP
+   (Evităm ca Bootstrap să strice layout-ul vechi)
+   ========================================== */
+#grid-pagina {
+    display: grid !important; /* Forțăm grid-ul tău inițial */
+}
